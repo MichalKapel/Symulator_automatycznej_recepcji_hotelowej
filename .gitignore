@@ -1,0 +1,25 @@
+
+# Pliki wykonywalne
+*.exe
+*.dll
+*.o
+*.obj
+*.a
+*.lib
+*.pdb
+
+# CMake
+build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+
+# Pliki tymczasowe
+*.tmp
+*.log
+
+# Windows
+Thumbs.db
+Desktop.ini
