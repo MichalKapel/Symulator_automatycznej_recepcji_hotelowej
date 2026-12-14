@@ -1,0 +1,50 @@
+name: Release - Budowanie i publikacja wydania
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Budowanie aplikacji i publikacja wydania
+    runs-on: windows-latest
+
+    steps:
+      - name: Pobranie repozytorium
+        uses: actions/checkout@v4
+
+      - name: Instalacja CMake i MinGW
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: >-
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-cmake
+            mingw-w64-ucrt-x86_64-make
+
+      - name: Konfiguracja projektu
+        shell: msys2 {0}
+        run: cmake -S . -B build -G "MinGW Makefiles"
+
+      - name: Kompilacja projektu
+        shell: msys2 {0}
+        run: cmake --build build
+
+      - name: Przygotowanie paczki ZIP
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path package
+          Copy-Item build/AutomatycznaRecepcja.exe package/
+          Copy-Item README.md package/
+          Compress-Archive -Path package/* -DestinationPath AutomatycznaRecepcja-${{ github.ref_name }}.zip
+
+      - name: Publikacja GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: AutomatycznaRecepcja-${{ github.ref_name }}.zip
+          generate_release_notes: true
