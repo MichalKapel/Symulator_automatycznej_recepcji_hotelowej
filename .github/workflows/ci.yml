@@ -1,0 +1,31 @@
+
+name: CI - Budowanie projektu
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    name: Kompilacja projektu
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Pobranie repozytorium
+        uses: actions/checkout@v4
+
+      - name: Instalacja CMake i kompilatora
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake g++
+
+      - name: Konfiguracja projektu
+        run: cmake -S . -B build
+
+      - name: Kompilacja projektu
+        run: cmake --build build
