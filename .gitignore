@@ -1,5 +1,4 @@
 
-# Pliki wykonywalne
 *.exe
 *.dll
 *.o
@@ -8,7 +7,6 @@
 *.lib
 *.pdb
 
-# CMake
 build/
 cmake-build-*/
 CMakeFiles/
@@ -16,7 +14,6 @@ CMakeCache.txt
 cmake_install.cmake
 compile_commands.json
 
-# Pliki tymczasowe
 *.tmp
 *.log
 
