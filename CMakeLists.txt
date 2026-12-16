@@ -11,9 +11,13 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 add_executable(AutomatycznaRecepcja
     src/main.cpp
-    src/Pokoj.cpp
     src/Gosc.cpp
     src/PIN.cpp
     src/Rezerwacja.cpp
     src/Hotel.cpp
+    src/pokoje/Pokoj.cpp
+    src/pokoje/PokojJednoosobowy.cpp
+    src/pokoje/PokojDwuosobowy.cpp
+    src/pokoje/Apartament.cpp
+ 
 )
