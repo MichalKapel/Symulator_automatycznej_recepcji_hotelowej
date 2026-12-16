@@ -1,15 +1,16 @@
-
 #include "Rezerwacja.h"
 
 Rezerwacja::Rezerwacja(
     const Gosc& gosc,
     int numerPokoju,
     int liczbaDni,
+    int liczbaOsob,
     double cenaCalkowita
 )
     : gosc(gosc),
       numerPokoju(numerPokoju),
       liczbaDni(liczbaDni),
+      liczbaOsob(liczbaOsob),
       cenaCalkowita(cenaCalkowita),
       pin(),
       aktywna(true)
@@ -29,6 +30,11 @@ int Rezerwacja::pobierzNumerPokoju() const
 int Rezerwacja::pobierzLiczbeDni() const
 {
     return liczbaDni;
+}
+
+int Rezerwacja::pobierzLiczbeOsob() const
+{
+    return liczbaOsob;
 }
 
 double Rezerwacja::pobierzCeneCalkowita() const
