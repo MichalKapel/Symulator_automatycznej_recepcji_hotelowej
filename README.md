@@ -2,9 +2,9 @@
 
 ## 1. Opis projektu
 
-Projekt polega na stworzeniu konsolowego systemu automatycznej recepcji hotelowej w języku C++17.
+Projekt polega na stworzeniu systemu automatycznej recepcji hotelowej w języku C++17.
 
-Aplikacja docelowo umożliwi samodzielne zameldowanie i wymeldowanie gości, zarządzanie pokojami oraz generowanie indywidualnych kodów PIN.
+Aplikacja umożliwi samodzielne zameldowanie i wymeldowanie gości, zarządzanie pokojami oraz generowanie indywidualnych kodów PIN.
 
 Rezerwacja będzie tworzona wyłącznie podczas zameldowania. System nie będzie przechowywał historii zakończonych pobytów.
 
@@ -13,29 +13,49 @@ Rezerwacja będzie tworzona wyłącznie podczas zameldowania. System nie będzie
 - Zameldowanie gościa i wybór dostępnego pokoju.
 - Tworzenie rezerwacji podczas zameldowania.
 - Zarządzanie pokojami i ich cenami.
+- Obsługa różnych rodzajów pokoi.
 - Przechowywanie danych gości i aktualnych pobytów.
 - Generowanie i dezaktywowanie kodów PIN.
 - Wymeldowanie gości.
 - Panel administracyjny do zarządzania pokojami.
 
+**Rodzaje pokoi i zasady naliczania cen:**
+- Pokój jednoosobowy – maksymalnie 1 osoba.
+- Pokój dwuosobowy – od 1 do 2 osób.
+- Apartament – od 1 do 4 osób.
+- Każda osoba powyżej minimalnej liczby osób zwiększa cenę podstawową za dobę o 10%.
+
 ## 3. Technologie
 
 - C++17
 - CMake
-- GoogleTest (planowane testy jednostkowe)
+- GoogleTest (testy jednostkowe)
 - Git i GitHub
-- GitHub Actions (automatyczna kompilacja)
+- GitHub Actions (automatyczna kompilacja i publikacja wydań)
+- Qt Widgets (planowany interfejs graficzny)
 
 ## 4. Struktura projektu
 
 ```text
-├── .github/workflows/  
-├── docs/               
-├── src/                
-├── tests/              
-├── .gitignore
-├── CMakeLists.txt
-└── README.md
+src/
+├── pokoje/
+│   ├── Pokoj.h
+│   ├── Pokoj.cpp
+│   ├── PokojJednoosobowy.h
+│   ├── PokojJednoosobowy.cpp
+│   ├── PokojDwuosobowy.h
+│   ├── PokojDwuosobowy.cpp
+│   ├── Apartament.h
+│   └── Apartament.cpp
+├── Gosc.h
+├── Gosc.cpp
+├── PIN.h
+├── PIN.cpp
+├── Rezerwacja.h
+├── Rezerwacja.cpp
+├── Hotel.h
+├── Hotel.cpp
+└── main.cpp
 ```
 
 ## 5. Kompilacja i uruchomienie
@@ -62,12 +82,14 @@ cmake --build build
 
 Projekt wykorzystuje następujące koncepcje OOP:
 
-- **Hermetyzacja** – prywatne pola i publiczne metody klas.
-- **Abstrakcja** – udostępnianie interfejsu klas przy ukrywaniu szczegółów implementacji.
-- **Kompozycja** – łączenie obiektów, np. gościa i PIN-u w rezerwacji.
+- Hermetyzacja.
+- Abstrakcja – abstrakcyjna klasa `Pokoj`.
+- Dziedziczenie – trzy konkretne rodzaje pokoi.
+- Polimorfizm – różne implementacje obliczania ceny pobytu.
+- Kompozycja.
 
 ## 7. Etapy realizacji
 
 - **v0.1.0** – podstawowa struktura projektu, klasy i konfiguracja CI.
-- **v0.2.0** – implementacja głównej logiki systemu i podstawowe testy.
-- **v1.0.0** – panel administracyjny, pełne testy, dokumentacja i proces wydawania aplikacji.
+- **v0.2.0** – implementacja głównej logiki systemu i testy jednostkowe.
+- **v1.0.0** – panel administracyjny, pełne testy, dokumentacja, interfejs graficzny GUI i finalizacja procesu wydawania aplikacji.
