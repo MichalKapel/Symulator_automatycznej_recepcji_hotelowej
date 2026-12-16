@@ -15,9 +15,9 @@ add_executable(AutomatycznaRecepcja
     src/PIN.cpp
     src/Rezerwacja.cpp
     src/Hotel.cpp
-    src/pokoje/Pokoj.cpp
-    src/pokoje/PokojJednoosobowy.cpp
-    src/pokoje/PokojDwuosobowy.cpp
-    src/pokoje/Apartament.cpp
+    src/Pokoje/Pokoj.cpp
+    src/Pokoje/PokojJednoosobowy.cpp
+    src/Pokoje/PokojDwuosobowy.cpp
+    src/Pokoje/Apartament.cpp
  
 )
